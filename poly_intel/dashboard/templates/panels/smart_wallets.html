@@ -1,0 +1,32 @@
+<section class="panel tab-panel" id="panel-smart" data-tab-panel="smart" role="tabpanel" hidden>
+  <header class="panel__header">
+    <h2 class="panel__title">Smart wallets</h2>
+    <p class="panel__desc text-muted">Score from avg price move after entry, win rate, and sample size. Copyable = 100+ trades, positive edge, consistent.</p>
+  </header>
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th class="col-num">#</th>
+          <th class="col-num sortable" data-sort="score" data-type="number">Score</th>
+          <th class="sortable" data-sort="wallet" data-type="text">Wallet</th>
+          <th class="col-num sortable" data-sort="trade_count" data-type="number">Trades</th>
+          <th class="col-num sortable" data-sort="trades_per_day" data-type="number">Trades/day</th>
+          <th class="col-num sortable" data-sort="trade_hour_start_utc" data-type="number">Trading time (UTC)</th>
+          <th class="col-num sortable" data-sort="market_count" data-type="number">Markets</th>
+          <th class="sortable" data-sort="top_category" data-type="text">Focus</th>
+          <th class="col-num sortable" data-sort="avg_move_pct" data-type="number">Avg move</th>
+          <th class="col-num sortable" data-sort="entry_win_rate" data-type="number">Win rate</th>
+          <th class="col-num sortable" data-sort="sample_size" data-type="number">Sample</th>
+          <th class="col-num sortable" data-sort="total_volume_usd" data-type="number">Volume</th>
+          <th>Copy</th>
+          <th>Flags</th>
+        </tr>
+      </thead>
+      <tbody id="smart-wallets-body">
+        <tr><td colspan="14" class="table-empty">Loading…</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <nav class="pagination" id="smart-pagination" aria-label="Smart wallets pages"></nav>
+</section>

@@ -1,0 +1,22 @@
+<section class="panel tab-panel" id="panel-trades" data-tab-panel="trades" role="tabpanel" hidden>
+  <header class="panel__header">
+    <h2 class="panel__title">Recent large trades</h2>
+  </header>
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th class="sortable" data-sort="trade_timestamp" data-type="number">Time</th>
+          <th class="col-num sortable" data-sort="volume_usd" data-type="number">Size</th>
+          <th class="col-num sortable" data-sort="probability_pct" data-type="number">Prob.</th>
+          <th class="sortable" data-sort="side" data-type="text">Side</th>
+          <th class="sortable" data-sort="title" data-type="text">Market</th>
+          <th class="sortable" data-sort="proxy_wallet" data-type="text">Wallet</th>
+        </tr>
+      </thead>
+      <tbody id="trades-body">
+        <tr><td colspan="6" class="table-empty">Loading…</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>

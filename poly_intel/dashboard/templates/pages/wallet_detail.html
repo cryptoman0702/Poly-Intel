@@ -1,0 +1,108 @@
+{% extends "layouts/base.html" %}
+{% block title %}Wallet · Poly-Intel{% endblock %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/wallet-detail.css') }}" />
+{% endblock %}
+
+{% block content %}
+  <div class="wallet-detail" data-wallet="{{ wallet }}">
+    <nav class="wallet-detail__nav">
+      <a href="/" class="back-link">← Dashboard</a>
+    </nav>
+
+    <header class="wallet-detail__hero" id="wallet-hero">
+      <div class="wallet-detail__hero-main">
+        <h1 class="wallet-detail__title">
+          <code id="wallet-address">{{ wallet }}</code>
+        </h1>
+        <p class="wallet-detail__name text-muted" id="wallet-display-name"></p>
+      </div>
+      <div class="wallet-detail__hero-score" id="wallet-score-block">
+        <span class="score-pill score-mid" id="wallet-score">—</span>
+        <span class="wallet-detail__copyable" id="wallet-copyable" hidden>Copyable</span>
+      </div>
+      <div class="wallet-detail__hero-links">
+        <a id="wallet-poly-link" href="#" target="_blank" rel="noopener" class="btn-link">Polymarket profile</a>
+      </div>
+    </header>
+
+    <section class="metrics-grid" id="wallet-metrics">
+      <div class="stat-card"><span class="stat-card__label">Avg move</span><span class="stat-card__value" id="m-avg-move">—</span></div>
+      <div class="stat-card"><span class="stat-card__label">Win rate</span><span class="stat-card__value" id="m-win-rate">—</span></div>
+      <div class="stat-card"><span class="stat-card__label">Sample size</span><span class="stat-card__value" id="m-sample">—</span></div>
+      <div class="stat-card"><span class="stat-card__label">Trades</span><span class="stat-card__value" id="m-trades">—</span></div>
+      <div class="stat-card"><span class="stat-card__label">Markets</span><span class="stat-card__value" id="m-markets">—</span></div>
+      <div class="stat-card"><span class="stat-card__label">Focus</span><span class="stat-card__value" id="m-focus">—</span></div>
+      <div class="stat-card"><span class="stat-card__label">Volume</span><span class="stat-card__value" id="m-volume">—</span></div>
+    </section>
+
+    <div class="wallet-detail__grid">
+      <section class="panel wallet-panel">
+        <header class="panel__header">
+          <h2 class="panel__title">Score breakdown</h2>
+          <p class="panel__desc text-muted" id="breakdown-totals"></p>
+        </header>
+        <ul class="breakdown-list" id="breakdown-list">
+          <li class="text-muted">Loading…</li>
+        </ul>
+      </section>
+
+      <section class="panel wallet-panel">
+        <header class="panel__header">
+          <h2 class="panel__title">Flags</h2>
+        </header>
+        <div id="wallet-flags" class="flags-block">—</div>
+      </section>
+    </div>
+
+    <section class="panel wallet-panel">
+      <header class="panel__header">
+        <h2 class="panel__title">Markets traded</h2>
+      </header>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Market</th>
+              <th class="col-num">Trades</th>
+              <th class="col-num">Volume</th>
+              <th class="col-num">Buys</th>
+              <th class="col-num">Sells</th>
+              <th>Last</th>
+            </tr>
+          </thead>
+          <tbody id="wallet-markets-body">
+            <tr><td colspan="6" class="table-empty">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel wallet-panel">
+      <header class="panel__header">
+        <h2 class="panel__title">Recent trades</h2>
+      </header>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th class="col-num">Size</th>
+              <th class="col-num">Price</th>
+              <th>Side</th>
+              <th>Market</th>
+            </tr>
+          </thead>
+          <tbody id="wallet-trades-body">
+            <tr><td colspan="5" class="table-empty">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  <script type="module" src="{{ url_for('static', filename='js/wallet-detail.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,43 @@
+<section class="panel tab-panel" id="panel-events" data-tab-panel="events" role="tabpanel" hidden>
+  <header class="panel__header">
+    <h2 class="panel__title">Telegram alerts</h2>
+    <p class="panel__desc text-muted">Choose which signals are sent to Telegram. Only enabled types are detected while the monitor runs.</p>
+  </header>
+
+  <div class="alert-settings" id="alert-settings">
+    <div class="alert-settings__row alert-settings__row--master">
+      <label class="alert-toggle">
+        <input type="checkbox" id="alert-telegram-master" />
+        <span class="alert-toggle__slider"></span>
+      </label>
+      <div class="alert-settings__label">
+        <strong>Telegram alerts</strong>
+        <span class="text-muted">Master on/off (requires bot token in <code>.env</code>)</span>
+      </div>
+      <span class="alert-settings__status text-muted" id="alert-settings-status"></span>
+    </div>
+    <div class="alert-settings__types" id="alert-settings-types">
+      <p class="text-muted">Loading signal toggles…</p>
+    </div>
+  </div>
+
+  <header class="panel__header panel__header--sub">
+    <h3 class="panel__title panel__title--sm">Recent alerts</h3>
+  </header>
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th class="sortable" data-sort="created_ts" data-type="number">Time</th>
+          <th class="sortable" data-sort="event_type" data-type="text">Type</th>
+          <th class="sortable" data-sort="headline" data-type="text">Headline</th>
+          <th class="sortable" data-sort="detail" data-type="text">Detail</th>
+          <th class="sortable" data-sort="slug" data-type="text">Market / closes</th>
+        </tr>
+      </thead>
+      <tbody id="events-body">
+        <tr><td colspan="5" class="table-empty">Loading…</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>

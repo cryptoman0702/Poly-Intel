@@ -1,0 +1,34 @@
+<section class="panel tab-panel" id="panel-leaderboard" data-tab-panel="leaderboard" role="tabpanel" hidden>
+  <header class="panel__header">
+    <h2 class="panel__title">Wallet leaderboard</h2>
+    <p class="panel__desc text-muted">Top 100 wallets by volume, trade count, or average trade size.</p>
+    <div class="panel__actions">
+      <label class="sort-select-label">
+        Rank by
+        <select id="leaderboard-sort" class="sort-select" aria-label="Leaderboard sort">
+          <option value="volume">Volume</option>
+          <option value="trade_count">Trade count</option>
+          <option value="avg_size">Avg trade size</option>
+        </select>
+      </label>
+    </div>
+  </header>
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th class="col-num">#</th>
+          <th class="sortable" data-sort="wallet" data-type="text">Wallet</th>
+          <th class="col-num sortable" data-sort="trade_count" data-type="number">Trades</th>
+          <th class="col-num sortable" data-sort="total_volume" data-type="number">Volume</th>
+          <th class="col-num sortable" data-sort="markets_traded" data-type="number">Markets</th>
+          <th class="col-num sortable" data-sort="avg_trade_size" data-type="number">Avg size</th>
+          <th class="col-num sortable" data-sort="last_seen" data-type="number">Last seen</th>
+        </tr>
+      </thead>
+      <tbody id="leaderboard-body">
+        <tr><td colspan="7" class="table-empty">Loading…</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>

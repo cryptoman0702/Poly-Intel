@@ -1,0 +1,58 @@
+<section class="panel tab-panel" id="panel-mirror" data-tab-panel="mirror" role="tabpanel" hidden>
+  <header class="panel__header">
+    <h2 class="panel__title">Mirror copy</h2>
+    <p class="panel__desc text-muted" id="mirror-panel-desc">
+      Paper copy: same USD size as the trader; fill priced from the market at copy time (after execution delay).
+    </p>
+  </header>
+  <div class="paper-summary" id="mirror-summary" aria-live="polite"></div>
+
+  <h3 class="panel__subtitle">Wallets followed</h3>
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th class="col-num">#</th>
+          <th class="sortable" data-sort-table="mirror" data-sort="wallet" data-type="text">Wallet</th>
+          <th class="col-num sortable" data-sort-table="mirror" data-sort="score" data-type="number">Score</th>
+          <th class="sortable" data-sort-table="mirror" data-sort="top_category" data-type="text">Focus</th>
+          <th class="col-num sortable" data-sort-table="mirror" data-sort="mirror_buys" data-type="number">Buys</th>
+          <th class="col-num sortable" data-sort-table="mirror" data-sort="mirror_sells" data-type="number">Sells</th>
+          <th class="col-num sortable" data-sort-table="mirror" data-sort="avg_investment_usd" data-type="number">Avg invest</th>
+          <th class="col-num sortable" data-sort-table="mirror" data-sort="open_positions" data-type="number">Open</th>
+          <th class="col-num sortable" data-sort-table="mirror" data-sort="avg_pnl_15m" data-type="number">Avg 15m</th>
+          <th class="col-num sortable" data-sort-table="mirror" data-sort="avg_pnl_30m" data-type="number">Avg 30m</th>
+          <th class="col-num sortable" data-sort-table="mirror" data-sort="avg_pnl_1h" data-type="number">Avg 1h</th>
+          <th class="col-num sortable" data-sort-table="mirror" data-sort="realized_pnl_usd" data-type="number">Realized</th>
+          <th class="col-num sortable" data-sort-table="mirror" data-sort="unrealized_pnl_usd" data-type="number">Unrealized</th>
+          <th class="col-num sortable" data-sort-table="mirror" data-sort="total_pnl_usd" data-type="number">Total PnL</th>
+        </tr>
+      </thead>
+      <tbody id="mirror-wallets-body">
+        <tr><td colspan="14" class="table-empty">Loading…</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="panel__subtitle panel__subtitle--spaced">Recent mirror trades</h3>
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Time<br><small class="th-hint">detected → copy delay</small></th>
+          <th class="sortable" data-sort-table="mirror_ledger" data-sort="follow_wallet" data-type="text">Wallet</th>
+          <th>Side</th>
+          <th class="sortable" data-sort-table="mirror_ledger" data-sort="title" data-type="text">Market</th>
+          <th>Trade breakdown<br><small class="th-hint">leader vs your copy fill</small></th>
+          <th class="col-num sortable" data-sort-table="mirror_ledger" data-sort="pnl_15m" data-type="number">15m PnL</th>
+          <th class="col-num sortable" data-sort-table="mirror_ledger" data-sort="pnl_30m" data-type="number">30m PnL</th>
+          <th class="col-num sortable" data-sort-table="mirror_ledger" data-sort="pnl_1h" data-type="number">1h PnL</th>
+          <th class="col-num sortable" data-sort-table="mirror_ledger" data-sort="realized_pnl_usd" data-type="number">Realized</th>
+        </tr>
+      </thead>
+      <tbody id="mirror-ledger-body">
+        <tr><td colspan="9" class="table-empty">Loading…</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>

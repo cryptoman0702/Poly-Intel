@@ -1,0 +1,34 @@
+{% extends "layouts/base.html" %}
+{% block title %}Dashboard · Poly-Intel{% endblock %}
+
+{% block content %}
+  <nav class="tab-nav" role="tablist" aria-label="Dashboard sections">
+    <button type="button" class="tab-nav__btn" data-tab="overview" role="tab" aria-selected="false">
+      Overview
+    </button>
+    <button type="button" class="tab-nav__btn tab-nav__btn--active" data-tab="smart" role="tab" aria-selected="true">
+      Smart wallets <span class="badge tab-nav__badge" id="smart-wallets-count">0</span>
+    </button>
+    <button type="button" class="tab-nav__btn" data-tab="mirror" role="tab" aria-selected="false">
+      Mirror copy <span class="badge tab-nav__badge" id="mirror-count">0</span>
+    </button>
+    <button type="button" class="tab-nav__btn" data-tab="edge" role="tab" aria-selected="false">
+      Edge Discovery
+    </button>
+    <button type="button" class="tab-nav__btn" data-tab="events" role="tab" aria-selected="false">
+      Alerts <span class="badge tab-nav__badge" id="events-count">0</span>
+    </button>
+  </nav>
+
+  <main class="app-main">
+    {% include "panels/overview.html" %}
+    {% include "panels/smart_wallets.html" %}
+    {% include "panels/mirror_copy.html" %}
+    {% include "panels/edge_discovery.html" %}
+    {% include "panels/events.html" %}
+  </main>
+{% endblock %}
+
+{% block scripts %}
+  <script type="module" src="{{ url_for('static', filename='js/main.js') }}?v=3"></script>
+{% endblock %}

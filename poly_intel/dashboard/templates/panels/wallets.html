@@ -1,0 +1,21 @@
+<section class="panel tab-panel" id="panel-wallets" data-tab-panel="wallets" role="tabpanel" hidden>
+  <header class="panel__header">
+    <h2 class="panel__title">Active wallets</h2>
+    <p class="panel__desc text-muted">Large trades in the last 7 days</p>
+  </header>
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th class="sortable" data-sort="wallet" data-type="text">Wallet</th>
+          <th class="col-num sortable" data-sort="trade_count" data-type="number">Trades</th>
+          <th class="col-num sortable" data-sort="total_volume" data-type="number">Volume</th>
+          <th class="sortable" data-sort="last_trade_at" data-type="number">Last active</th>
+        </tr>
+      </thead>
+      <tbody id="wallets-body">
+        <tr><td colspan="4" class="table-empty">Loading…</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
